@@ -1,0 +1,17 @@
+# Data & models (large files)
+ml/data/
+backend/models/*.tflite
+backend/models/*.keras
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Secrets
+.env
+.kaggle/
