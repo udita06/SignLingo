@@ -1,0 +1,11 @@
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+websockets==12.0
+numpy
+opencv-python-headless
+python-dotenv==1.0.1
+openai==1.25.0
+transformers
+torch
+torchvision
+pillow

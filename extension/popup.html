@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>SignSense</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width: 240px;
+  background: #ffffff;
+  color: #111111;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  padding: 16px;
+}
+h1 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+p  { font-size: 11px; color: #555; margin-bottom: 14px; line-height: 1.4; }
+.btn {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border: 1.5px solid #111;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.8; }
+.btn.secondary {
+  background: #fff;
+  color: #111;
+}
+.note { font-size: 10px; color: #888; margin-top: 8px; text-align: center; }
+</style>
+</head>
+<body>
+<h1>✋ SignSense ASL</h1>
+<p>Real-time sign language transcription for meetings.</p>
+
+<button class="btn" id="btnOpen">Open Detector</button>
+<button class="btn secondary" id="btnOverlay">Toggle Page Overlay</button>
+
+<p class="note">Backend must be running on port 8000</p>
+
+<script>
+document.getElementById('btnOpen').addEventListener('click', () => {
+  chrome.runtime.sendMessage({ type: 'OPEN_CAMERA_TAB' });
+  window.close();
+});
+document.getElementById('btnOverlay').addEventListener('click', () => {
+  chrome.runtime.sendMessage({ type: 'TOGGLE_OVERLAY' }, (res) => {
+    document.getElementById('btnOverlay').textContent =
+      res?.active ? 'Hide Overlay' : 'Toggle Page Overlay';
+  });
+});
+</script>
+</body>
+</html>
